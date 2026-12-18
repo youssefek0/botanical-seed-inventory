@@ -1,0 +1,37 @@
+== J1 Browse or discover ==
+PASS  T01 inventory page loads (200)
+PASS  T02 unfiltered list shows every DB row (12 of 12)
+PASS  T03 GET ?search=basil returns matching rows only (2 = DB 2)
+PASS  T04 type + category filters combine (2 = DB 2)
+PASS  T05 no-results state is shown
+PASS  T06 search text is HTML-escaped (no XSS)
+PASS  T07 SQL injection in search returns no rows
+PASS  T08 low-stock count matches DB (4 = 4)
+PASS  T09 CSV export downloads with a header row
+== Access control (anonymous) ==
+PASS  T10 anonymous GET add_seed.php redirects to login (302)
+PASS  T11 anonymous POST add_seed.php is rejected (403, no row added)
+PASS  T12 anonymous POST edit_seed.php is rejected (403, row unchanged)
+PASS  T13 anonymous POST delete_seed.php is rejected (403)
+== Login ==
+PASS  T14 wrong password is rejected (401)
+PASS  T15 manager signs in (302 to inventory)
+== J2 Create or submit ==
+PASS  T16 POST with a wrong CSRF token is rejected (400)
+PASS  T17 missing name is rejected with a field error (422)
+PASS  T18 negative quantity is rejected (422)
+PASS  T19 decimal quantity is rejected (422)
+PASS  T20 impossible date is rejected (422)
+PASS  T21 no invalid submission reached the DB
+PASS  T22 valid seed is inserted (302, row in DB: Dill (Bouquet)	6)
+PASS  T23 new seed and success message appear in the list
+== J3 Review or update ==
+PASS  T24 GET edit_seed.php?id=13 shows the stored values (200)
+PASS  T25 invalid quantity on update is rejected (422, row unchanged)
+PASS  T26 permitted update changes the row (6 -> 2)
+PASS  T27 updated row now shows the Low stock badge
+PASS  T28 editing a missing record returns 404
+== Delete (cleanup) ==
+PASS  T29 manager deletes the test seed (302, row gone)
+
+29 passed, 0 failed

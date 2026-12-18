@@ -1,0 +1,127 @@
+/* Botanical Seed Inventory — design tokens
+ * Palette: ui-ux-pro-max "Plant Care Tracker" (nature green + amber).
+ * Style:   flat, restrained (impeccable Operate mode): accent only for
+ *          primary actions and state; amber carries "low stock".
+ */
+:root {
+    --leaf-700: #15803d;   /* primary */
+    --leaf-800: #166534;   /* primary hover */
+    --leaf-50:  #f0fdf4;   /* page background */
+    --moss-100: #e2efe7;   /* borders */
+    --ink:      #0f172a;   /* foreground  (16.1:1 on white) */
+    --ink-soft: #475569;   /* secondary   (7.5:1 on white)  */
+    --amber-700:#b45309;   /* low-stock text (5.0:1 on white) */
+    --amber-50: #fffbeb;   /* low-stock tint */
+    --card:     #ffffff;
+    --radius:   10px;
+    --font-ui:  "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-title: "Lora", Georgia, serif;
+
+    --bs-body-font-family: var(--font-ui);
+    --bs-body-bg: var(--leaf-50);
+    --bs-body-color: var(--ink);
+    --bs-secondary-color: var(--ink-soft);
+    --bs-border-color: var(--moss-100);
+    --bs-link-color-rgb: 21, 128, 61;
+    --bs-link-hover-color-rgb: 22, 101, 52;
+    --bs-focus-ring-color: rgba(21, 128, 61, .35);
+}
+
+[data-bs-theme="dark"] {
+    --leaf-50:  #0c1410;
+    --moss-100: #24352b;
+    --ink:      #e7efe9;
+    --ink-soft: #a7b8ad;
+    --amber-700:#fbbf24;
+    --amber-50: #2a2110;
+    --card:     #121d17;
+    --bs-body-bg: var(--leaf-50);
+    --bs-body-color: var(--ink);
+    --bs-secondary-color: var(--ink-soft);
+    --bs-border-color: var(--moss-100);
+    --bs-link-color-rgb: 74, 222, 128;
+    --bs-link-hover-color-rgb: 134, 239, 172;
+}
+
+::selection { background: rgba(21, 128, 61, .22); }
+html { accent-color: var(--leaf-700); }
+body { line-height: 1.5; font-size: 1rem; }
+
+/* Skip link for keyboard users */
+.skip-link {
+    position: absolute; left: 1rem; top: -3rem; z-index: 10;
+    background: var(--leaf-700); color: #fff; padding: .5rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Focus is always visible */
+:focus-visible { outline: 3px solid var(--leaf-700); outline-offset: 2px; }
+[data-bs-theme="dark"] :focus-visible { outline-color: #4ade80; }
+
+/* App bar */
+.app-bar { background: var(--card); border-bottom: 1px solid var(--moss-100); }
+.brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); font-family: var(--font-title); font-weight: 600; font-size: 1.25rem; }
+.brand i { color: var(--leaf-700); font-size: 1.5rem; }
+.user-chip { font-size: .875rem; color: var(--ink-soft); padding: .25rem .5rem; }
+
+.page-title { font-family: var(--font-title); font-weight: 600; letter-spacing: -.01em; }
+
+/* Buttons: 44px minimum touch target */
+.btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .375rem; border-radius: var(--radius); font-weight: 500; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-sm { min-height: 36px; }
+.btn-primary { --bs-btn-bg: var(--leaf-700); --bs-btn-border-color: var(--leaf-700); --bs-btn-hover-bg: var(--leaf-800); --bs-btn-hover-border-color: var(--leaf-800); --bs-btn-active-bg: var(--leaf-800); }
+.btn-ghost { background: transparent; border: 1px solid var(--moss-100); color: var(--ink); }
+.btn-ghost:hover { background: rgba(21, 128, 61, .08); border-color: var(--leaf-700); color: var(--ink); }
+.btn-ghost-danger { background: transparent; border: 1px solid var(--moss-100); color: #b91c1c; }
+.btn-ghost-danger:hover { background: #fef2f2; border-color: #b91c1c; color: #991b1b; }
+[data-bs-theme="dark"] .btn-ghost-danger { color: #fca5a5; }
+[data-bs-theme="dark"] .btn-ghost-danger:hover { background: #3a1414; }
+
+/* Panels and summary strip (flat: border, no heavy shadow) */
+.panel { background: var(--card); border: 1px solid var(--moss-100); border-radius: var(--radius); padding: 1.25rem; }
+.panel-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; }
+.stat-card { background: var(--card); border: 1px solid var(--moss-100); border-radius: var(--radius); padding: .875rem 1.125rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.stat-label { color: var(--ink-soft); font-size: .9375rem; }
+.stat-value { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-card--low .stat-value { color: var(--amber-700); }
+
+.chart-box { position: relative; height: 260px; }
+
+/* Low-stock state: amber tint + label (never colour alone) */
+.alert-lowstock { background: var(--amber-50); border: 1px solid #fcd34d; color: var(--ink); }
+.alert-lowstock i { color: var(--amber-700); }
+.badge-low { background: var(--amber-50); color: var(--amber-700); border: 1px solid #f59e0b; font-weight: 600; }
+.seed-table tr.row-low > * { background: var(--amber-50); }
+
+.seed-table { --bs-table-bg: transparent; margin-bottom: 0; }
+.seed-table thead th { font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+
+.empty-state { text-align: center; padding: 2.5rem 1rem; border: 1px dashed var(--moss-100); border-radius: var(--radius); color: var(--ink-soft); }
+.empty-state i { font-size: 2rem; color: var(--leaf-700); display: block; margin-bottom: .5rem; }
+
+.form-control, .form-select { min-height: 44px; border-radius: var(--radius); }
+.form-label { font-weight: 500; }
+.back-link { display: inline-flex; gap: .375rem; align-items: center; text-decoration: none; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Phones: each seed becomes a stacked card, so packets and low-stock badges
+   stay visible without horizontal scrolling. */
+@media (max-width: 575.98px) {
+    .seed-table thead { display: none; }
+    .seed-table, .seed-table tbody, .seed-table tr, .seed-table th, .seed-table td { display: block; width: 100%; }
+    .seed-table tr { border: 1px solid var(--moss-100); border-radius: var(--radius); margin-bottom: .75rem; padding: .5rem .75rem; }
+    .seed-table tr.row-low { border-color: #f59e0b; }
+    .seed-table tr > * { border: 0; padding: .25rem 0; background: transparent; }
+    .seed-table tr.row-low > * { background: transparent; }
+    .seed-table tr.row-low { background: var(--amber-50); }
+    .seed-table th[scope="row"] { font-size: 1.0625rem; }
+    .seed-table td[data-label] { display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+    .seed-table td[data-label]::before { content: attr(data-label); color: var(--ink-soft); text-align: left; }
+    .seed-table td.actions-cell { display: flex; justify-content: flex-end; gap: .5rem; padding-top: .5rem; }
+}
+
+.form-control, .form-select { background-color: var(--card); }

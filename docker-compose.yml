@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - dbdata:/var/lib/mysql            # persistent: data survives restarts
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 3s
+      retries: 30
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8088:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: seed_inventory
+      DB_USER: root
+      DB_PASS: rootpass
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata:

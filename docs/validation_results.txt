@@ -1,0 +1,22 @@
+PASS  U01 valid record has no errors
+PASS  U02 quantity is cast to int
+PASS  U03 surrounding spaces are trimmed
+PASS  U04 blank name is rejected
+PASS  U05 blank type is rejected
+PASS  U06 blank category is rejected
+PASS  U07 blank quantity "" is rejected
+PASS  U08 negative quantity "-1" is rejected
+PASS  U09 decimal quantity "2.5" is rejected
+PASS  U10 non-numeric quantity "abc" is rejected
+PASS  U11 exponent quantity "1e3" is rejected
+PASS  U12 too large quantity "1000001" is rejected
+PASS  U13 zero quantity is accepted
+PASS  U14 blank date "" is rejected
+PASS  U15 impossible date "2026-02-30" is rejected
+PASS  U16 wrong format date "18/12/2026" is rejected
+PASS  U17 future date "2999-01-01" is rejected
+PASS  U18 name over 100 characters is rejected
+PASS  U19 parse_id accepts "7"
+PASS  U20 parse_id rejects "0", "-3", "abc", "1 OR 1=1"
+
+20 passed, 0 failed

@@ -1,0 +1,36 @@
+Figure 17 verification | 2026-12-18 04:00 Pacific Standard Time
+Fresh local schema; PHP 8.3.38 built-in server; MySQL 8.0.46 on Windows
+Schema SHA-256: 20dd441ec351a38c4c6ab5bae2e703fcd850ed426c73f5164e46c1277047079b
+
+Before submitting the Add Seed form
+mysql> SELECT COUNT(*) AS seeds FROM seeds;
++-------+
+| seeds |
++-------+
+|    12 |
++-------+
+
+Blank name and -3 packets: HTTP 422; count stayed at 12
+Dill (Bouquet) and 2.5 packets: HTTP 422
+mysql> SELECT COUNT(*) AS seeds FROM seeds;
++-------+
+| seeds |
++-------+
+|    12 |
++-------+
+
+Lemon Balm and 14 packets: HTTP 302 to index.php; confirmation shown
+mysql> SELECT COUNT(*) AS seeds FROM seeds;
++-------+
+| seeds |
++-------+
+|    13 |
++-------+
+
+mysql> SELECT id, name, type, category, quantity, date_added, created_at, updated_at
+    -> FROM seeds WHERE name IN ('Lemon Balm', 'Dill (Bouquet)', '');
++----+------------+------+-----------+----------+------------+---------------------+---------------------+
+| id | name       | type | category  | quantity | date_added | created_at          | updated_at          |
++----+------------+------+-----------+----------+------------+---------------------+---------------------+
+| 13 | Lemon Balm | Herb | Medicinal |       14 | 2026-12-18 | 2026-12-18 04:00:39 | 2026-12-18 04:00:39 |
++----+------------+------+-----------+----------+------------+---------------------+---------------------+
